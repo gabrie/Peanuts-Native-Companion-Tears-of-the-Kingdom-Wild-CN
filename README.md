@@ -25,3 +25,10 @@ fdbe14baacefc1c5e63448f0e53ccff8c9e55ed589f42c0f0e697937987140c0
 ## 安装
 
 把还原出的 `.dsmod.zip` 放到设备 Download，游戏长按 → Add-ons → Install → Dual screen mods，选这个包。
+
+## 遇到的问题与解决（2026-12-23 补记）
+
+- **物品名显示为代码**：如武器显示 sword 077 一类编号。根因是物品/美术数据在单独的美术包里，中文美术包没随包。把中文美术包并入同一个 zip（`dualscreen/art/`），manifest/模块路径由 `user:art/` 改 `file:art/`（一处等长路径补丁），下载一个包即完整汉化。
+- **屏幕边缘白色线框**：1 像素白边。背景图向边缘外扩、去掉宽画布声明后消除（cn3 定版，实机验证 OK）。
+- **字体**：自带中文字体图集（totk_cn.mfnt/png）在 zip 内。
+- **代码修改存档**：模块为官方原样未改；改动在 manifest、美术包与上述路径补丁。最终版 manifest 补传在 `source/manifest.json`（含 package.json）；当时的构建脚本已在清理中删除，未能保留，这是缺口。
