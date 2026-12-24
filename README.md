@@ -32,3 +32,14 @@ fdbe14baacefc1c5e63448f0e53ccff8c9e55ed589f42c0f0e697937987140c0
 - **屏幕边缘白色线框**：1 像素白边。背景图向边缘外扩、去掉宽画布声明后消除（cn3 定版，实机验证 OK）。
 - **字体**：自带中文字体图集（totk_cn.mfnt/png）在 zip 内。
 - **代码修改存档**：模块为官方原样未改；改动在 manifest、美术包与上述路径补丁。最终版 manifest 补传在 `source/manifest.json`（含 package.json）；当时的构建脚本已在清理中删除，未能保留，这是缺口。
+
+
+## 完整源码重建（2026-12-24）
+
+此前本地源码文件夹已删，仓库只有成品包和部分改动记录。现按官方源码
+（igawa6/eden-duo-companions 基线 `14e09fb`，与交付版 1.0.1 cn3 的官方基线一致）
+加本汉化/适配改动记录重建完整源码：`source/` 下含 `native/`、`tools/`、
+`packages/TearsOfTheKingdom/`、`docs/`，只收源码、不收编译过程文件。
+构建命令见 `source/BUILD.md`，克隆后按命令可直接编译出 `0100F2C0115B6000.so`（已实测）。
+重建产物功能与交付版一致，逐字节不保证相同。
+Ubuntu 本地源码文件夹与本仓库 main 一致。
